@@ -272,7 +272,7 @@ footer nav a:hover{color:var(--navy)}
    <ul class="plain">
     <li>Neue Gasheizungen im Bestand sind wieder erlaubt</li>
     <li>Ab 2029 steigt der Pflichtanteil an klimaneutralem Gas schrittweise</li>
-    <li>Wärmepumpe statt Gas: bis zu 70&nbsp;% KfW-Förderung möglich</li>
+    <li>Wärmepumpe statt Gas: KfW-Zuschuss möglich</li>
     <li>Reine Gasheizungen werden nicht gefördert</li>
    </ul>
    <p style="margin-top:22px">Welche Lösung zu Ihrem Gebäude passt, besprechen wir bei der Besichtigung.</p>
@@ -313,7 +313,7 @@ footer nav a:hover{color:var(--navy)}
   </div>
   <div>
    <details><summary>Darf ich 2026 noch eine neue Gastherme einbauen?</summary><p>Ja. Nach dem Gebäudemodernisierungsgesetz (seit 29.07.2026) sind neue Gasheizungen im Bestand erlaubt. Ab 2029 muss ein steigender Anteil klimaneutrales Gas genutzt werden (Biotreppe). Was das für Ihr Gebäude bedeutet, erklären wir bei der Besichtigung.</p></details>
-   <details><summary>Gibt es Förderung für den Heizungstausch?</summary><p>Für reine Gasheizungen gibt es keine KfW-Förderung. Für Wärmepumpen sind über die KfW-Heizungsförderung bis zu 70&nbsp;% Zuschuss möglich; die Höhe hängt unter anderem davon ab, ob Sie selbst im Haus wohnen, und vom Einkommen. Den Antrag stellt der Eigentümer vor Beginn der Arbeiten.</p></details>
+   <details><summary>Gibt es Förderung für den Heizungstausch?</summary><p>Für reine Gasheizungen gibt es keine KfW-Förderung. Für Wärmepumpen gibt es einen Zuschuss über die KfW-Heizungsförderung; die Höhe hängt unter anderem davon ab, ob Sie selbst im Haus wohnen, und vom Einkommen. Den Antrag stellt der Eigentümer vor Beginn der Arbeiten.</p></details>
    <details><summary>Tauschen Sie auch Gasetagenheizungen in Mehrfamilienhäusern?</summary><p>Ja. Wir arbeiten für Eigentümer einzelner Wohnungen, für Vermieter, Hausverwaltungen und Gewerbe.</p></details>
    <details><summary>Reparieren Sie auch, statt gleich zu tauschen?</summary><p>Ja, Reparaturen an Gasthermen übernehmen wir. Ob sich die Reparatur noch lohnt, sagen wir Ihnen nach der Besichtigung.</p></details>
    <details><summary>Übernehmen Sie die jährliche Wartung?</summary><p>Wartung übernehmen wir für Bestandskunden sowie für ganze Wohnhäuser und Gewerbeobjekte. Kleinaufträge übernehmen wir nicht.</p></details>
@@ -355,7 +355,7 @@ footer nav a:hover{color:var(--navy)}
 
 <div id="cookie" role="dialog" aria-label="Cookie-Einstellungen">
  <strong>Cookies und Messung</strong>
- <p style="margin:8px 0 0">Wir möchten mit Google Ads messen, ob Anfragen über unsere Anzeigen kommen. Dafür setzen wir Cookies von Google, aber nur mit Ihrer Zustimmung. Mehr in der <a href="https://maxim-engineering.com/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
+ <p style="margin:8px 0 0">Wir möchten mit Google Ads und Google Analytics messen, ob Anfragen über unsere Anzeigen kommen. Dafür setzen wir Cookies von Google, aber nur mit Ihrer Zustimmung. Mehr in der <a href="https://maxim-engineering.com/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
  <div class="btns">
   <button class="btn btn-primary" id="c-yes" type="button">Akzeptieren</button>
   <button class="btn btn-ghost" id="c-no" type="button">Ablehnen</button>
@@ -364,7 +364,7 @@ footer nav a:hover{color:var(--navy)}
 
 <script>
 (function(){
- var AW='AW-18377956367', LEAD='AW-18377956367/tS7MCMq4-OUcEI-4pbtE';
+ var AW='AW-18377956367', LEAD='AW-18377956367/tS7MCMq4-OUcEI-4pbtE', PHONE='AW-18377956367/1-tmCMe9g5IdEI-4pbtE', GA4='G-4BJX8FSNYJ';
  var HOOK='https://hook.eu1.make.com/qvglnd2wu9rxpmngpqi7ktn5wxnv6laa';
  var KEY='maxim_lp_consent';
  window.dataLayer=window.dataLayer||[];
@@ -376,7 +376,7 @@ footer nav a:hover{color:var(--navy)}
   if(loaded)return; loaded=true;
   gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
   var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+AW; document.head.appendChild(s);
-  gtag('js',new Date()); gtag('config',AW,{allow_enhanced_conversions:true});
+  gtag('js',new Date()); gtag('config',AW,{allow_enhanced_conversions:true}); gtag('config',GA4);
  }
  var box=document.getElementById('cookie');
  var c=get();
@@ -387,7 +387,11 @@ footer nav a:hover{color:var(--navy)}
 
  // Telefon-Klick
  [].forEach.call(document.querySelectorAll('a.tel'),function(a){a.addEventListener('click',function(){
-  if(loaded){gtag('event','contact_phone_click',{send_to:AW})}
+  if(loaded){gtag('event','conversion',{send_to:PHONE});gtag('event','contact_phone_click',{send_to:GA4})}
+ })});
+ // WhatsApp-Klick
+ [].forEach.call(document.querySelectorAll('a[href*="wa.me"]'),function(a){a.addEventListener('click',function(){
+  if(loaded){gtag('event','whatsapp_click',{send_to:GA4})}
  })});
 
  // Formular
@@ -404,6 +408,7 @@ footer nav a:hover{color:var(--navy)}
    if(loaded){
     gtag('set','user_data',{email:email||undefined,phone_number:phone});
     gtag('event','conversion',{send_to:LEAD});
+    gtag('event','generate_lead',{send_to:GA4,form_id:'lp_lead'});
    }
    f.reset(); btn.textContent='Gesendet';
    msg.className='form-msg ok';
